@@ -10,7 +10,9 @@ function App(){
         <Link to="/users/2">User 2</Link>
         <Link to="/users/3">User 3</Link>
         <Link to="/users/4">User 4</Link>
+        <Link to="/dashboard">Dashboard</Link>
         <Link to="/login">Login</Link>
+        <Link to="/products?category=react&page=1">Products</Link>
       </nav>
       <hr />
       <Outlet />

@@ -6,6 +6,9 @@ import About from "./page/About.jsx";
 import Users from "./page/Users.jsx";
 import NotFound from "./page/NotFound.jsx";
 import Login from "./page/Login.jsx";
+import Dashboard from "./page/Dashboard.jsx";
+import Products from './page/Products.jsx';
+import ProtectedRoute from "./components/ProtectedRoute.jsx";
 
 const router = createBrowserRouter([
   {
@@ -16,8 +19,15 @@ const router = createBrowserRouter([
       { path: "about", element: <About /> },
       { path: "users/:id", element: <Users /> }, // Dynamic Route
       { path: "login", element: <Login /> },
-      { path:"old-home",element:<Navigate to ="/" replace />},
-      { path: "*", element:<NotFound />}
+      { path: "products", element:<Products />},
+      {
+        path:"dashboard",
+        element:(
+          <ProtectedRoute>
+            <Dashboard />
+          </ProtectedRoute>
+        )
+      }
     ],
   },
 ]);
