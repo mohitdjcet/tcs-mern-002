@@ -1,21 +1,27 @@
-import { Link, Outlet } from "react-router";
+import axios from "axios";
+import { useEffect, useState } from "react";
 
 function App(){
+  const [ users, setUsers ]= useState([]);
+  const [ loading, setLoading ]= useState(true);
+
+  useEffect(()=>{
+    axios.get("https://jsonplaceholder.typicode.com/users")
+      .then(res => setUsers(res.data))
+      .catch(err => console.log(err))
+      .finally(()=>setLoading(false));
+  })
+
+  if(loading) return <h3>Loading...</h3>
+
   return(
     <div>
-      <nav>
-        <Link to="/">Home</Link>
-        <Link to="/about">About</Link>
-        <Link to="/users/1">User 1</Link>
-        <Link to="/users/2">User 2</Link>
-        <Link to="/users/3">User 3</Link>
-        <Link to="/users/4">User 4</Link>
-        <Link to="/dashboard">Dashboard</Link>
-        <Link to="/login">Login</Link>
-        <Link to="/products?category=react&page=1">Products</Link>
-      </nav>
-      <hr />
-      <Outlet />
+      <h2>Users Data</h2>
+      {
+        users.map(user=>(
+          <p key={user.id}>{user?.name ?? "No Value"}</p>
+        ))
+      }
     </div>
   )
 }
